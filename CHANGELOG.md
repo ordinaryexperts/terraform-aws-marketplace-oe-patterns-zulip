@@ -1,3 +1,12 @@
+# 2.2.0
+
+* Upgrading to OE Zulip Pattern 2.2.0 (Zulip version 12.7)
+* Update `template_url` to the Marketplace-hosted 2.2.0 template
+* The pattern AMI is now Debian 13 (trixie) instead of Ubuntu 24.04; the SSH user for `asg_key_name` is now `admin` (was `ubuntu`)
+* The pattern now waits for the Redis endpoint at boot, and the Aurora PostgreSQL engine moves from 15.13 to 15.19 (in-place upgrade on stack update; plan a maintenance window)
+* No module variable or output changes (the template only renames its AMI parameter to `AsgAmiIdv220`, which the module leaves at its default)
+* Tests: use the current test-account ACM certificate
+
 # 2.1.1
 
 * Upgrading to OE Zulip Pattern 2.1.1 (pattern patch release, Zulip version unchanged at 12.1)
