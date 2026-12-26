@@ -1,3 +1,13 @@
+# 3.0.0
+
+* Upgrading to OE Zulip Pattern 3.0.0 (Zulip version 13.5, was 12.7). See the pattern CHANGELOG: https://github.com/ordinaryexperts/aws-marketplace-oe-patterns-zulip/blob/main/CHANGELOG.md
+* Update `template_url` to the Marketplace-hosted 3.0.0 template
+* **Upgrading an existing stack:** take a manual snapshot of the Aurora cluster first (RDS console, or `aws rds create-db-cluster-snapshot`). A failed or rolled-back update can leave the database partly migrated, and the snapshot is the only way back to 12.7
+* Large organizations: Zulip 13.0 rebuilds four indexes on the message table. This takes longer, and the database needs free storage for a second copy of those indexes while it runs. The pattern builds them concurrently (`MIGRATIONS_ADD_REMOVE_INDEXES_CONCURRENTLY = True`) so the old instance keeps serving, but run the update in a maintenance window
+* Security: `/etc/zulip/zulip-secrets.conf` is no longer world-readable (now `zulip:zulip` 0640) and the credential files under `/opt/oe/patterns/` are root-only; existing stacks get the fix when the update replaces the instance
+* The ASG system log group now keeps logs for 90 days instead of 2 years (the app log group keeps 2 years)
+* No module variable or output changes (the template only renames its AMI parameter to `AsgAmiIdv300`, which the module leaves at its default)
+
 # 2.2.0
 
 * Upgrading to OE Zulip Pattern 2.2.0 (Zulip version 12.7)
