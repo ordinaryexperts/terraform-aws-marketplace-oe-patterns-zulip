@@ -1,3 +1,10 @@
+# Unreleased
+
+# 3.1.0
+
+* Update to OE Zulip Pattern version 3.1.0 - the ALB health check uses Zulip's own `/health` endpoint, Zulip is configured to trust the load balancers (real client IPs), and instances signal CloudFormation only after Zulip answers. See the pattern repo CHANGELOG for details. **Updating an existing stack replaces the instance: expect about 2 minutes of intermittent errors (502s) during the update; consider a maintenance window.**
+* No module variable or output changes (the template only renames its AMI parameter to `AsgAmiIdv310`, which the module leaves at its default); `template_url` updated to the new Marketplace-hosted version
+
 # 3.0.0
 
 * Upgrading to OE Zulip Pattern 3.0.0 (Zulip version 13.5, was 12.7). See the pattern CHANGELOG: https://github.com/ordinaryexperts/aws-marketplace-oe-patterns-zulip/blob/main/CHANGELOG.md
