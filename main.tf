@@ -11,7 +11,7 @@ terraform {
 resource "aws_cloudformation_stack" "oe_patterns_zulip" {
   name = var.stack_name
 
-  template_url = "https://awsmp-cft-360312772214-1782838185296.s3.us-east-1.amazonaws.com/b35bcf62-82f4-447a-8784-3240f69d61a7/template.yaml"
+  template_url = "https://awsmp-cft-965681204057-1750953098383.s3.us-east-1.amazonaws.com/1e3127b9-f922-41b3-806a-68a3500550bd/template.yaml"
 
   capabilities = ["CAPABILITY_NAMED_IAM"]
 
